@@ -1,0 +1,146 @@
+/*Bu hissədən xəttlənən hissəyə qədər bütün stillər 
+koddakı ümumi dizyanlar üçün lazım olacaq kodlardır*/
+
+/* Səhifə boyunca istifadə olunan əsas rəng və gradient dəyişənləri */
+:root {
+  --white: hsl(0, 100%, 100%);
+  --gray-200: hsl(270, 3%, 87%);
+  --gray-400: hsl(212, 12%, 71%);
+  --purple: hsl(278, 68%, 11%);
+  --error: hsl(0, 100%, 66%);
+  --active-gradient: linear-gradient(to right, hsl(249, 99%, 64%), hsl(278, 94%, 30%));
+}
+
+/* Bütün elementlər üçün ilkin boşluqların sıfırlanması və box-sizing qaydası */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Səhifənin ümumi şrift, ölçü, əsas mətn rəngi və arxa fon parametrləri */
+body {
+  font-family: "Space Grotesk", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--purple);
+  background-color: var(--white);
+}
+
+/* Input və düymələrin şrifti body-dən miras alması */
+input,
+button {
+  font-family: inherit;
+}
+
+/* Təsdiq ekranındakı "THANK YOU!" başlığı üçün mətn dizaynı */
+.largeText {
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 3.4px;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* Input yer tutucu (placeholder) və təsdiq ekranındakı alt mətn ("We've added your card details") dizaynı */
+.placeholderText,
+.dataText {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--gray-400);
+}
+
+/* Input-a istifadəçi tərəfindən daxil edilən mətn rəngi */
+.dataText {
+  color: var(--purple);
+}
+
+/* Form başlıqları (CARDHOLDER NAME, CARD NUMBER, EXP. DATE, CVC) üçün label dizaynı */
+.labelText {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* "Confirm" və "Continue" düymələrinin mətn dizaynı */
+.buttonText {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--white);
+}
+
+/* Form xəta mesajları ("Can't be blank", "Wrong format, numbers only") üçün mətn dizaynı */
+.errorText {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--error);
+}
+
+/* Kartın ön üzündəki 16 rəqəmli kart nömrəsi ("0000 0000 0000 0000") dizaynı */
+.cardNumberText {
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 3.4px;
+  color: var(--white);
+}
+
+/* Kart üzərindəki kart sahibi adı, son istifadə tarixi ("00/00") və arxa üzdəki CVC ("000") dizaynı */
+.cardMetaText {
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* Bütün mətn daxiletmə xanalarının (input) ümumi dizaynı */
+.inputField {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--white);
+  color: var(--purple);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Input daxilindəki nümunə (placeholder) yazının rəngi */
+.inputField::placeholder {
+  color: var(--gray-400);
+}
+
+/* Aktiv (fokuslanmış) input-un gradient kənarlıq dizaynı */
+.inputField:focus {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--white), var(--white)) padding-box,
+    var(--active-gradient) border-box;
+}
+
+/* Xətalı input-un qırmızı kənarlıq dizaynı */
+.inputField.error {
+  border: 1px solid var(--error);
+  background: var(--white);
+}
+
+/* "Confirm" və "Continue" əsas düymələrinin ümumi dizaynı */
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--purple);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/*Ümumi dizayn olan hissə burada bitir.*/
