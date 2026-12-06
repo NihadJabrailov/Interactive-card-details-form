@@ -361,3 +361,95 @@ button {
 .hidden {
   display: none;
 }
+
+/* Desktop və geniş ekranlar üçün uyğunlaşdırılmış dizayn (1024px və yuxarı) */
+@media (min-width: 1024px) {
+  .container {
+    display: flex;
+    align-items: center;
+  }
+
+  .imagesContainer {
+    width: clamp(320px, 33.5vw, 483px);
+    height: auto;
+    min-height: 100vh;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .cardsWrapper {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 37px;
+  }
+
+  .backCartImage,
+  .frontCartImage {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: clamp(320px, 31vw, 447px);
+    border-radius: 10px;
+  }
+
+  /* Desktopda ön kart yuxarıda, arxa kart aşağıda və daha sağda yerləşir */
+  .frontCartImage {
+    order: 1;
+    margin-left: clamp(48px, 11.4vw, 164px);
+    z-index: 2;
+  }
+
+  .backCartImage {
+    order: 2;
+    margin-left: clamp(96px, 17.9vw, 258px);
+    z-index: 2;
+  }
+
+  .frontCardContent {
+    padding: 28px 32px 26px;
+  }
+
+  .cardLogo {
+    width: clamp(64px, 5.8vw, 84px);
+  }
+
+  .cardDetails {
+    gap: clamp(16px, 1.8vw, 26px);
+  }
+
+  .frontCartImage .cardNumberText {
+    font-size: clamp(20px, 1.95vw, 28px);
+    letter-spacing: clamp(2.2px, 0.24vw, 3.4px);
+  }
+
+  .frontCartImage .cardMetaText,
+  .backCartImage .cardMetaText {
+    font-size: clamp(11px, 1vw, 14px);
+    letter-spacing: clamp(1.4px, 0.14vw, 2px);
+  }
+
+  .formSection {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    padding: 24px 40px 24px clamp(130px, 16vw, 240px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cardForm,
+  .completeState {
+    width: 100%;
+    max-width: 381px;
+  }
+}
