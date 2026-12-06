@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
     <title>Interactive card details form</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,82 @@
 </head>
 
 <body>
+    <div class="container">
+        <div class="imagesContainer">
+            <div class="backgroundImage">
+                <img src="../images/bg-main-mobile.png" alt="" aria-hidden="true">
+            </div>
+
+            <div class="cardsWrapper">
+                <div class="backCartImage">
+                    <img src="../images/bg-card-back.png" alt="" aria-hidden="true">
+                    <span class="cardCvc cardMetaText" id="cardCvcDisplay">000</span>
+                </div>
+
+                <div class="frontCartImage">
+                    <img src="../images/bg-card-front.png" alt="" aria-hidden="true">
+                    <div class="frontCardContent">
+                        <img src="../images/card-logo.svg" alt="Card logo" class="cardLogo">
+                        <div class="cardDetails">
+                            <p class="cardNumberText" id="cardNumberDisplay">0000 0000 0000 0000</p>
+                            <div class="cardFooter">
+                                <span class="cardMetaText" id="cardNameDisplay">Jane Appleseed</span>
+                                <span class="cardMetaText"><span id="cardMonthDisplay">00</span>/<span
+                                        id="cardYearDisplay">00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="formSection">
+            <form class="cardForm" id="cardForm" novalidate>
+                <div class="formGroup">
+                    <label for="cardholderName" class="labelText">Cardholder Name</label>
+                    <input type="text" id="cardholderName" class="inputField" placeholder="e.g. Jane Appleseed"
+                        autocomplete="cc-name">
+                    <span class="errorText" id="nameError"></span>
+                </div>
+
+                <div class="formGroup">
+                    <label for="cardNumber" class="labelText">Card Number</label>
+                    <input type="text" id="cardNumber" class="inputField" placeholder="e.g. 1234 5678 9123 0000"
+                        maxlength="19" inputmode="numeric" autocomplete="cc-number">
+                    <span class="errorText" id="numberError"></span>
+                </div>
+
+                <div class="formRow">
+                    <div class="formGroup">
+                        <label for="expMonth" class="labelText">Exp. Date (MM/YY)</label>
+                        <div class="expInputs">
+                            <input type="text" id="expMonth" class="inputField" placeholder="MM" maxlength="2"
+                                inputmode="numeric" autocomplete="cc-exp-month" aria-label="Expiration month">
+                            <input type="text" id="expYear" class="inputField" placeholder="YY" maxlength="2"
+                                inputmode="numeric" autocomplete="cc-exp-year" aria-label="Expiration year">
+                        </div>
+                        <span class="errorText" id="expError"></span>
+                    </div>
+
+                    <div class="formGroup">
+                        <label for="cvc" class="labelText">CVC</label>
+                        <input type="text" id="cvc" class="inputField" placeholder="e.g. 123" maxlength="3"
+                            inputmode="numeric" autocomplete="cc-csc">
+                        <span class="errorText" id="cvcError"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn buttonText">Confirm</button>
+            </form>
+
+            <section class="completeState hidden" id="completeState">
+                <img src="../images/icon-complete.svg" alt="Completed" class="completeIcon">
+                <h1 class="largeText">Thank you!</h1>
+                <p class="placeholderText">We've added your card details</p>
+                <button type="button" class="btn buttonText" id="continueBtn">Continue</button>
+            </section>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>

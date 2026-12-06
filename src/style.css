@@ -117,6 +117,11 @@ button {
   color: var(--gray-400);
 }
 
+/* Input üzərinə gəldikdə (hover) kənarlıq dizaynı */
+.inputField:hover:not(:focus):not(.error) {
+  border-color: var(--purple);
+}
+
 /* Aktiv (fokuslanmış) input-un gradient kənarlıq dizaynı */
 .inputField:focus {
   border: 1px solid transparent;
@@ -141,6 +146,218 @@ button {
   font-size: 18px;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  background-color: hsl(278, 68%, 18%);
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: 2px solid hsl(249, 99%, 64%);
+  outline-offset: 3px;
 }
 
 /*Ümumi dizayn olan hissə burada bitir.*/
+
+
+
+/*Bütün hissənin olduğu əsas containerin dizaynı*/
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Mobil arxa fon və kartları saxlayan yuxarı hissə */
+.imagesContainer {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  margin-bottom: 88px;
+}
+
+/* Tam eni tutan arxa fon şəkli */
+.backgroundImage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.backgroundImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Kartların ekran ortasında simmetrik qalması üçün mərkəz qutusu */
+.cardsWrapper {
+  position: relative;
+  max-width: 375px;
+  height: 100%;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+/* Ön və arxa kartların ortaq ölçüsü və kölgəsi */
+.backCartImage,
+.frontCartImage {
+  position: absolute;
+  width: 286px;
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+}
+
+.backCartImage>img,
+.frontCartImage>img {
+  width: 100%;
+  display: block;
+}
+
+/* Arxa kart: yuxarı sağda */
+.backCartImage {
+  top: 32px;
+  right: 16px;
+  z-index: 2;
+}
+
+/* Arxa kartın üzərindəki CVC kodu */
+.cardCvc {
+  position: absolute;
+  top: 47.5%;
+  right: 12.5%;
+  transform: translateY(-50%);
+}
+
+/* Ön kart: aşağı solda, arxa kartın və fonun üstündə */
+.frontCartImage {
+  top: 121px;
+  left: 16px;
+  z-index: 3;
+}
+
+/* Ön kartın daxilindəki loqo və mətnlərin yerləşməsi */
+.frontCardContent {
+  position: absolute;
+  inset: 0;
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardLogo {
+  width: 54px;
+  height: auto;
+  display: block;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#cardNameDisplay {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardFooter>span:last-child {
+  flex-shrink: 0;
+}
+
+/* Mobil kart ölçülərinə uyğun mətn ölçüləri */
+.frontCartImage .cardNumberText {
+  font-size: 18px;
+  letter-spacing: 2.2px;
+  white-space: nowrap;
+}
+
+.frontCartImage .cardMetaText,
+.backCartImage .cardMetaText {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+/* Form və təsdiq ekranının ümumi sahəsi */
+.formSection {
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 0 24px 45px;
+}
+
+/* Kart məlumatları formu */
+.cardForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Tarix (MM/YY) və CVC sahələrinin yan-yana düzülüşü */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.expInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Boş olduqda xəta mətninin əlavə yer tutmaması üçün */
+.errorText:empty {
+  display: none;
+}
+
+.cardForm .btn {
+  margin-top: 8px;
+}
+
+/* Form göndərildikdən sonra görünən təsdiq ekranı */
+.completeState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.completeIcon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 35px;
+}
+
+.completeState .largeText {
+  margin-bottom: 16px;
+}
+
+.completeState .placeholderText {
+  margin-bottom: 48px;
+}
+
+/* Görünməyən vəziyyət üçün köməkçi klass */
+.hidden {
+  display: none;
+}
